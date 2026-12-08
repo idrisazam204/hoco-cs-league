@@ -1,0 +1,778 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HoCo CS League</title>
+<meta name="description" content="Student-run coding competitions for Howard County high schoolers. Next up: competitive programming at Savage Library on Saturday, December 12.">
+<link rel="icon" href="logo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@200;300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --paper: #FFFFFF;
+    --chalk: #EEF1F5;
+    --ink: #142047;
+    --ink-soft: #4A5576;
+    --rule: #C7CDDA;
+    --red: #D7261E;
+    --red-dark: #B01E17;
+
+    --font: "Montserrat", system-ui, sans-serif;
+
+    /* Corner shape taken from the logo's bars: rounded top-left and bottom-right. */
+    --leaf-sm: 12px 0 12px 0;
+    --leaf: 20px 0 20px 0;
+
+    --fs-small: 0.875rem;
+    --fs-body: 1.0625rem;
+    --fs-h3: 1.375rem;
+    --fs-h2: clamp(2.25rem, 5vw, 3.5rem);
+
+    --gutter: 16px;
+    --max: 1120px;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; scroll-padding-top: 5.5rem; }
+
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--font);
+    font-size: var(--fs-body);
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  a { color: inherit; }
+
+  :focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+
+  .wrap { max-width: var(--max); margin: 0 auto; padding: 0 var(--gutter); }
+
+  h1, h2, h3, h4 { font-family: var(--font); margin: 0; }
+  h2 { font-size: var(--fs-h2); font-weight: 300; line-height: 1.1; letter-spacing: -0.015em; }
+  h3 { font-size: var(--fs-h3); font-weight: 600; line-height: 1.25; }
+
+  p { margin: 0 0 1em; max-width: 62ch; }
+
+  /* Placeholders to replace before publishing. Search the file for "TODO". */
+  .todo {
+    background: #FFF1A8;
+    color: var(--ink);
+    outline: 1px dashed var(--red);
+    padding: 0 0.25em;
+  }
+
+  .btn {
+    display: inline-block;
+    background: var(--red);
+    color: #fff;
+    font-weight: 600;
+    text-decoration: none;
+    padding: 0.8rem 1.5rem;
+    border-radius: var(--leaf-sm);
+    min-height: 44px;
+    transition: background-color 150ms ease;
+  }
+  .btn:hover { background: var(--red-dark); }
+
+  .event-passed .signup-only { display: none; }
+
+  /* Brand lockup, set like the logo: the H beside tracked capitals split by a hairline. */
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    color: var(--ink);
+    text-decoration: none;
+    margin-right: auto;
+  }
+  .brand-mark { width: 31px; height: 38px; flex: none; }
+  .brand-text {
+    display: flex;
+    flex-direction: column;
+    text-align: center;
+    text-transform: uppercase;
+    line-height: 1;
+  }
+  .brand-name {
+    font-size: 0.9375rem;
+    font-weight: 400;
+    letter-spacing: 0.3em;
+    padding: 0 0 0.4rem 0.3em;
+    border-bottom: 1px solid currentColor;
+  }
+  .brand-sub {
+    font-size: 0.5625rem;
+    font-weight: 500;
+    letter-spacing: 0.26em;
+    padding: 0.4rem 0 0 0.26em;
+  }
+
+  /* Header */
+  .site-head {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background: var(--paper);
+    border-bottom: 1px solid var(--rule);
+  }
+  .site-head .wrap {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    min-height: 4.5rem;
+  }
+  .nav { display: flex; gap: 1.5rem; }
+  .nav a { text-decoration: none; font-size: 0.9375rem; font-weight: 500; }
+  .nav a:hover { text-decoration: underline; text-underline-offset: 6px; text-decoration-color: var(--red); }
+  .site-head .btn { padding: 0.5rem 1.1rem; font-size: 0.9375rem; min-height: 40px; }
+
+  /* Hero */
+  .hero { padding: 3rem 0 4.5rem; }
+  .hero-top { display: grid; gap: 1.5rem; align-items: center; }
+  .hero h1 {
+    font-size: clamp(2.25rem, 5.4vw, 4.25rem);
+    font-weight: 300;
+    line-height: 1.08;
+    letter-spacing: -0.02em;
+    max-width: 18ch;
+  }
+  .hero-copy p { color: var(--ink-soft); font-size: 1.125rem; margin: 1.5rem 0 2rem; }
+  .hero-mark { order: -1; width: 72px; height: auto; color: var(--ink); }
+
+  /* The one moving moment: the logo's ribbon sweeps in once on load. */
+  @media (prefers-reduced-motion: no-preference) {
+    .hero-mark .ribbon { animation: ribbon-in 1100ms cubic-bezier(0.22, 0.8, 0.24, 1) 250ms both; }
+    @keyframes ribbon-in {
+      from { clip-path: inset(0 100% 0 0); }
+      to { clip-path: inset(0 0 0 0); }
+    }
+  }
+
+  /* Competitions board */
+  .board { margin-top: 4rem; }
+  .board table { width: 100%; border-collapse: collapse; }
+  .board caption {
+    text-align: left;
+    font-weight: 600;
+    font-size: 1.25rem;
+    padding-bottom: 0.75rem;
+  }
+  .board thead th {
+    text-align: left;
+    font-weight: 500;
+    font-size: var(--fs-small);
+    color: var(--ink-soft);
+    padding: 0.6rem 1rem 0.6rem 0;
+    border-top: 2px solid var(--ink);
+    border-bottom: 1px solid var(--rule);
+  }
+  .board td {
+    padding: 1rem 1rem 1rem 0;
+    border-bottom: 1px solid var(--rule);
+    vertical-align: top;
+  }
+  .board tbody tr:last-child td { border-bottom: 2px solid var(--ink); }
+  .board .num { font-weight: 400; font-size: 2.25rem; line-height: 1; width: 3.5rem; }
+  .board .event-name { font-weight: 600; }
+  .board .event-kind { display: block; font-size: var(--fs-small); color: var(--ink-soft); }
+  .board .status a { font-weight: 600; }
+
+  /* Sections */
+  .section { padding: 5.5rem 0; }
+  .section-alt { background: var(--chalk); }
+  .section-head { margin-bottom: 3rem; }
+  .section-head p { margin-top: 1.25rem; color: var(--ink-soft); }
+
+  /* About */
+  .about { display: grid; gap: 3rem; }
+  .about h2 { margin-bottom: 1.75rem; }
+  .formats { margin: 0; }
+  .formats dt {
+    font-weight: 600;
+    font-size: 1.25rem;
+    line-height: 1.25;
+    padding-top: 1rem;
+    border-top: 2px solid var(--ink);
+  }
+  .formats dd { margin: 0.5rem 0 2rem; max-width: 52ch; }
+
+  /* Events */
+  .event {
+    display: grid;
+    gap: 0.5rem 2rem;
+    padding: 2.25rem 0;
+    border-top: 2px solid var(--ink);
+  }
+  .event-num { font-weight: 200; font-size: 4rem; line-height: 0.9; letter-spacing: -0.03em; }
+  .event-when { font-weight: 600; margin: 0.5rem 0 1.25rem; }
+  .facts {
+    display: grid;
+    grid-template-columns: max-content 1fr;
+    gap: 0.5rem 1.5rem;
+    margin: 0 0 1.5rem;
+  }
+  .facts dt { color: var(--ink-soft); }
+  .facts dd { margin: 0; }
+
+  /* Podium: listed 1, 2, 3 for screen readers, shown 2, 1, 3 like a real podium. */
+  .podium {
+    list-style: none;
+    margin: 1rem 0 1.5rem;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    align-items: end;
+    gap: 0.5rem;
+    max-width: 34rem;
+  }
+  .podium li { display: flex; flex-direction: column; text-align: center; }
+  .podium .school { font-weight: 600; font-size: 0.9375rem; line-height: 1.3; padding: 0 0.25rem 0.6rem; }
+  .podium .step {
+    display: flex;
+    justify-content: center;
+    padding-top: 0.6rem;
+    background: var(--ink);
+    color: #fff;
+    font-weight: 300;
+    font-size: 2.5rem;
+    line-height: 1;
+    border-radius: 20px 0 0 0;
+  }
+  .podium .place-1 { order: 2; }
+  .podium .place-2 { order: 1; }
+  .podium .place-3 { order: 3; }
+  .podium .place-1 .step { height: 9rem; background: var(--red); }
+  .podium .place-2 .step { height: 6.5rem; }
+  .podium .place-3 .step { height: 4.5rem; }
+
+  .gallery { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); margin-top: 1rem; }
+  .gallery figure, .team-photo { margin: 0; }
+  .gallery img, .team-photo img { display: block; width: 100%; height: auto; border-radius: var(--leaf); }
+  .gallery img { aspect-ratio: 4 / 3; object-fit: cover; }
+
+  /* Team */
+  .team-group + .team-group { margin-top: 4.5rem; }
+  .team-group h3 { font-size: 1.5rem; font-weight: 500; margin-bottom: 1.5rem; }
+  .people {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 2.5rem 2rem;
+  }
+  .person {
+    display: grid;
+    grid-template-columns: 6rem 1fr;
+    gap: 0 1rem;
+    align-items: start;
+    align-content: start;
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--ink);
+  }
+  .avatar {
+    position: relative;
+    aspect-ratio: 4 / 5;
+    background: #DCE1EA;
+    border-radius: 16px 0 16px 0;
+    overflow: hidden;
+  }
+  .avatar svg { position: absolute; inset: 18% 15% 0; width: 70%; height: 82%; }
+  .avatar img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .person h4 { font-weight: 600; font-size: 1.1875rem; line-height: 1.25; }
+  .person-role { font-weight: 500; font-size: 0.9375rem; line-height: 1.45; color: var(--ink-soft); margin: 0.3rem 0 0; }
+  .team-photo { margin-top: 3rem; max-width: 48rem; }
+
+  /* Get involved */
+  .ways { list-style: none; margin: 0; padding: 0; }
+  .ways li {
+    display: grid;
+    gap: 0.5rem 2rem;
+    padding: 1.75rem 0;
+    border-top: 1px solid var(--ink);
+  }
+  .ways li:last-child { border-bottom: 1px solid var(--ink); }
+  .ways p { margin: 0; }
+  .ways .way-action { font-weight: 600; }
+
+  /* Footer */
+  .site-foot { background: var(--ink); color: #fff; padding: 4.5rem 0 3rem; }
+  .site-foot .brand { color: #fff; margin: 0 0 3rem; }
+  .site-foot .brand-mark { width: 41px; height: 50px; }
+  .site-foot .brand-name { font-size: 1.125rem; }
+  .site-foot .brand-sub { font-size: 0.625rem; letter-spacing: 0.3em; }
+  .site-foot h2 { margin-bottom: 1.5rem; }
+  .site-foot .facts dt { color: #B9C1D9; }
+  .site-foot .small { font-size: var(--fs-small); color: #B9C1D9; margin-top: 3rem; }
+
+  @media (min-width: 760px) {
+    :root { --gutter: 32px; }
+    .hero { padding: 4.5rem 0 5.5rem; }
+    .hero-top { grid-template-columns: 1fr auto; gap: 3rem; }
+    .hero-mark { order: 0; width: clamp(200px, 25vw, 290px); }
+    .about { grid-template-columns: 6fr 5fr; gap: 5rem; }
+    .event { grid-template-columns: 8rem 1fr; }
+    .board td:nth-child(2), .board td:nth-child(3), .board td:nth-child(4) { white-space: nowrap; }
+    .ways li { grid-template-columns: 12rem 1fr max-content; align-items: baseline; }
+    .people { grid-template-columns: repeat(2, 1fr); }
+    .person { grid-template-columns: 8rem 1fr; gap: 0 1.25rem; }
+  }
+
+  @media (min-width: 1040px) {
+    .people { grid-template-columns: repeat(4, 1fr); }
+    .person { grid-template-columns: 1fr; }
+    .person .avatar { margin-bottom: 1rem; border-radius: var(--leaf); }
+  }
+
+  @media (max-width: 759px) {
+    .site-head { position: static; }
+    .site-head .wrap { flex-wrap: wrap; gap: 0.6rem 1rem; padding-top: 0.75rem; padding-bottom: 0.75rem; }
+    .brand { gap: 0.6rem; }
+    .brand-mark { width: 26px; height: 32px; }
+    .brand-name { font-size: 0.8125rem; letter-spacing: 0.24em; padding-left: 0.24em; }
+    .brand-sub { font-size: 0.5rem; letter-spacing: 0.2em; padding-left: 0.2em; }
+    .site-head .btn { padding: 0.5rem 0.85rem; }
+    .wide-only { display: none; }
+    .nav { order: 3; width: 100%; gap: 1.25rem; flex-wrap: wrap; }
+    .nav a { font-size: 0.875rem; padding: 0.25rem 0; }
+
+    .board thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+    .board tr { display: grid; grid-template-columns: 3rem 1fr; padding: 1rem 0; border-bottom: 1px solid var(--rule); }
+    .board tbody tr:first-child { border-top: 2px solid var(--ink); }
+    .board tbody tr:last-child { border-bottom: 2px solid var(--ink); }
+    .board td, .board tbody tr:last-child td { border: 0; padding: 0.15rem 0; }
+    .board .num { grid-row: span 4; }
+    .board td[data-label]::before { content: attr(data-label) ": "; color: var(--ink-soft); }
+  }
+</style>
+</head>
+<body>
+
+<!-- Shared shapes: the logo's H mark (bars follow the text color, ribbon is red) and the photo placeholder. -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="ribbon-fill" x1="433" y1="0" x2="830" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#A61B15"/>
+      <stop offset="0.3" stop-color="#D7261E"/>
+      <stop offset="1" stop-color="#E5483F"/>
+    </linearGradient>
+    <symbol id="hmark" viewBox="425 250 415 510">
+      <path d="M434,258 C484,259 529,276 529,328 L529,660 C529,712 487,733 434,733 Z" fill="currentColor"/>
+      <path d="M735,346 C735,296 779,277 830,276 L830,708 C830,736 812,753 786,753 L735,753 Z" fill="currentColor"/>
+      <path d="M433.0,482.0 C435.3,486.7 440.5,503.0 447.0,510.0 C453.5,517.0 461.5,521.2 472.0,524.0 C482.5,526.8 497.0,529.3 510.0,527.0 C523.0,524.7 537.2,516.2 550.0,510.0 C562.8,503.8 575.3,496.7 587.0,490.0 C598.7,483.3 609.0,476.7 620.0,470.0 C631.0,463.3 641.5,456.7 653.0,450.0 C664.5,443.3 675.5,435.8 689.0,430.0 C702.5,424.2 720.5,418.2 734.0,415.0 C747.5,411.8 758.8,408.8 770.0,411.0 C781.2,413.2 793.0,421.8 801.0,428.0 C809.0,434.2 813.7,441.3 818.0,448.0 C822.3,454.7 825.0,461.0 827.0,468.0 C829.0,475.0 829.5,486.3 830.0,490.0 L830.0,506.0 C825.0,504.7 810.8,499.7 800.0,498.0 C789.2,496.3 774.2,495.8 765.0,496.0 C755.8,496.2 753.2,496.3 745.0,499.0 C736.8,501.7 726.8,506.3 716.0,512.0 C705.2,517.7 691.2,526.2 680.0,533.0 C668.8,539.8 659.3,546.2 649.0,553.0 C638.7,559.8 628.8,567.0 618.0,574.0 C607.2,581.0 597.0,589.3 584.0,595.0 C571.0,600.7 554.0,606.0 540.0,608.0 C526.0,610.0 511.7,608.8 500.0,607.0 C488.3,605.2 477.5,602.0 470.0,597.0 C462.5,592.0 459.2,583.8 455.0,577.0 C450.8,570.2 448.2,562.7 445.0,556.0 C441.8,549.3 438.0,543.8 436.0,537.0 C434.0,530.2 433.5,518.7 433.0,515.0 Z" fill="url(#ribbon-fill)"/>
+    </symbol>
+    <g id="silhouette" fill="#A7B0C4">
+      <circle cx="20" cy="14" r="7"/>
+      <path d="M6 40 Q6 25 20 25 Q34 25 34 40 Z"/>
+    </g>
+  </defs>
+</svg>
+
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="Howard County Computer Science League, back to top">
+      <svg class="brand-mark" aria-hidden="true"><use href="#hmark"/></svg>
+      <span class="brand-text" aria-hidden="true"><span class="brand-name">Howard County</span><span class="brand-sub">Computer Science League</span></span>
+    </a>
+    <nav class="nav" aria-label="Sections">
+      <a href="#about">About</a>
+      <a href="#competitions">Competitions</a>
+      <a href="#team">Team</a>
+      <a href="#get-involved">Get involved</a>
+    </nav>
+    <a class="btn signup-only" href="https://docs.google.com/forms/d/e/1FAIpQLSdfMQ8tfNstoGnG9TlWnlCHZ7s474STAywObo2bUe9uDsTE8w/viewform" target="_blank" rel="noopener">Sign up<span class="wide-only"> for Dec 12</span></a>
+  </div>
+</header>
+
+<main id="top">
+
+  <section class="hero">
+    <div class="wrap">
+      <div class="hero-top">
+        <div class="hero-copy">
+          <h1>Coding competitions for Howard County high schoolers, run by students.</h1>
+          <p>We&rsquo;ve raised over $1,000 and run our first competition, a cybersecurity capture the flag, in October. Next up is a competitive programming contest at Savage Library on Saturday, December&nbsp;12.</p>
+          <a class="btn signup-only" href="https://docs.google.com/forms/d/e/1FAIpQLSdfMQ8tfNstoGnG9TlWnlCHZ7s474STAywObo2bUe9uDsTE8w/viewform" target="_blank" rel="noopener">Sign up for December 12</a>
+        </div>
+        <svg class="hero-mark" viewBox="425 250 415 510" role="img" aria-label="Howard County Computer Science League logo">
+          <path d="M434,258 C484,259 529,276 529,328 L529,660 C529,712 487,733 434,733 Z" fill="currentColor"/>
+          <path d="M735,346 C735,296 779,277 830,276 L830,708 C830,736 812,753 786,753 L735,753 Z" fill="currentColor"/>
+          <path class="ribbon" d="M433.0,482.0 C435.3,486.7 440.5,503.0 447.0,510.0 C453.5,517.0 461.5,521.2 472.0,524.0 C482.5,526.8 497.0,529.3 510.0,527.0 C523.0,524.7 537.2,516.2 550.0,510.0 C562.8,503.8 575.3,496.7 587.0,490.0 C598.7,483.3 609.0,476.7 620.0,470.0 C631.0,463.3 641.5,456.7 653.0,450.0 C664.5,443.3 675.5,435.8 689.0,430.0 C702.5,424.2 720.5,418.2 734.0,415.0 C747.5,411.8 758.8,408.8 770.0,411.0 C781.2,413.2 793.0,421.8 801.0,428.0 C809.0,434.2 813.7,441.3 818.0,448.0 C822.3,454.7 825.0,461.0 827.0,468.0 C829.0,475.0 829.5,486.3 830.0,490.0 L830.0,506.0 C825.0,504.7 810.8,499.7 800.0,498.0 C789.2,496.3 774.2,495.8 765.0,496.0 C755.8,496.2 753.2,496.3 745.0,499.0 C736.8,501.7 726.8,506.3 716.0,512.0 C705.2,517.7 691.2,526.2 680.0,533.0 C668.8,539.8 659.3,546.2 649.0,553.0 C638.7,559.8 628.8,567.0 618.0,574.0 C607.2,581.0 597.0,589.3 584.0,595.0 C571.0,600.7 554.0,606.0 540.0,608.0 C526.0,610.0 511.7,608.8 500.0,607.0 C488.3,605.2 477.5,602.0 470.0,597.0 C462.5,592.0 459.2,583.8 455.0,577.0 C450.8,570.2 448.2,562.7 445.0,556.0 C441.8,549.3 438.0,543.8 436.0,537.0 C434.0,530.2 433.5,518.7 433.0,515.0 Z" fill="url(#ribbon-fill)"/>
+        </svg>
+      </div>
+
+      <div class="board">
+        <table>
+          <caption>Competitions so far</caption>
+          <thead>
+            <tr><th scope="col">No.</th><th scope="col">Date</th><th scope="col">Event</th><th scope="col">Where</th><th scope="col">Result</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="num">1</td>
+              <td data-label="Date">Sat, Oct 17</td>
+              <td data-label="Event"><span class="event-name">Capture the flag</span><span class="event-kind">Cybersecurity</span></td>
+              <td data-label="Where">Glenwood Library</td>
+              <td data-label="Result" class="status">
+                Reservoir High School won.
+                River Hill High School placed second and Urbana High School third.
+              </td>
+            </tr>
+            <tr>
+              <td class="num">2</td>
+              <td data-label="Date">Sat, Dec 12</td>
+              <td data-label="Event"><span class="event-name">Competitive programming</span><span class="event-kind">Algorithms</span></td>
+              <td data-label="Where">Savage Library</td>
+              <td data-label="Status" class="status">
+                <span data-countdown>Sign-ups are open.</span>
+                <a class="signup-only" href="https://docs.google.com/forms/d/e/1FAIpQLSdfMQ8tfNstoGnG9TlWnlCHZ7s474STAywObo2bUe9uDsTE8w/viewform" target="_blank" rel="noopener">Sign up</a>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-alt" id="about">
+    <div class="wrap about">
+      <div>
+        <h2>It started as a silly idea</h2>
+        <p>HoCo CS League began with students in the ASPIRE program at the Johns Hopkins Applied Physics Laboratory. Running our own coding competition was half a joke at first. It turned out pretty well.</p>
+        <p>We raised over $1,000, which paid for the venue, food for competition day, and everything else it takes to run one. We held our first event, a capture the flag, in October.</p>
+        <p>Everything is planned and run by students.</p>
+      </div>
+      <dl class="formats">
+        <dt>Capture the flag</dt>
+        <dd>A cybersecurity contest. Each challenge hides a secret string called a flag. You find it by cracking codes, digging through files, or breaking into a program that was built to be broken.</dd>
+        <dt>Competitive programming</dt>
+        <dd>Solve algorithm problems against the clock. A judge runs your code against hidden test cases, so a solution only counts if it&rsquo;s correct and fast enough.</dd>
+      </dl>
+    </div>
+  </section>
+
+  <section class="section" id="competitions">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>Competitions</h2>
+      </div>
+
+      <article class="event">
+        <div class="event-num">No.&nbsp;2</div>
+        <div>
+          <h3>Competitive programming</h3>
+          <p class="event-when" data-countdown>Sign-ups are open.</p>
+          <dl class="facts">
+            <dt>When</dt>
+            <dd>Saturday, December 12, 2026, 9:30 a.m.</dd>
+            <dt>Where</dt>
+            <dd><a href="https://www.google.com/maps/search/?api=1&amp;query=Savage+Branch+Library+Howard+County+MD" target="_blank" rel="noopener">Savage Library</a>, Howard County Library System</dd>
+            <dt>Who</dt>
+            <dd>Howard County high school students</dd>
+          </dl>
+          <a class="btn signup-only" href="https://docs.google.com/forms/d/e/1FAIpQLSdfMQ8tfNstoGnG9TlWnlCHZ7s474STAywObo2bUe9uDsTE8w/viewform" target="_blank" rel="noopener">Sign up</a>
+        </div>
+      </article>
+
+      <article class="event">
+        <div class="event-num">No.&nbsp;1</div>
+        <div>
+          <h3>Capture the flag</h3>
+          <p class="event-when">Saturday, October 17, 2026, at Glenwood Library</p>
+          <ol class="podium" aria-label="Top three">
+            <li class="place-1"><span class="school">Reservoir High School</span><span class="step">1</span></li>
+            <li class="place-2"><span class="school">River Hill High School</span><span class="step">2</span></li>
+            <li class="place-3"><span class="school">Urbana High School</span><span class="step">3</span></li>
+          </ol>
+          <!-- Photos show up automatically when these files exist in media/. Missing ones are skipped. -->
+          <div class="gallery" hidden>
+            <figure><img src="media/oct17-1.jpg" alt="Students working on challenges at the October 17 capture the flag" onload="this.closest('.gallery').hidden=false" onerror="this.closest('figure').remove()"></figure>
+            <figure><img src="media/oct17-2.jpg" alt="Competitors at the October 17 capture the flag" onload="this.closest('.gallery').hidden=false" onerror="this.closest('figure').remove()"></figure>
+            <figure><img src="media/oct17-3.jpg" alt="The October 17 capture the flag" onload="this.closest('.gallery').hidden=false" onerror="this.closest('figure').remove()"></figure>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="section section-alt" id="team">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>Who runs it</h2>
+        <p>The league is run entirely by high school students, with a coordinator at each of six Howard County high schools.</p>
+      </div>
+      <!--
+        Team: grouped like the org chart. Each group is a <div class="team-group"> with a
+        heading and a list. To add someone, copy this template into the right group's
+        list (just above its </ul>) and fill it in. To add a group, copy a whole
+        team-group block.
+        Photos: save as media/team/first-last.jpg (all lowercase, dashes for spaces).
+        Until the file exists, an outline shows instead. Any number of people fits:
+        4 per row on wide screens, 2 on tablets, 1 on phones.
+
+        <li class="person">
+          <div class="avatar">
+            <svg viewBox="0 0 40 40" aria-hidden="true"><use href="#silhouette"/></svg>
+            <img src="media/team/first-last.jpg" alt="Photo of First Last" loading="lazy" onerror="this.remove()">
+          </div>
+          <div>
+            <h4>First Last</h4>
+            <p class="person-role">Their title</p>
+          </div>
+        </li>
+      -->
+      <div class="team-group">
+        <h3>Leadership</h3>
+        <ul class="people">
+          <li class="person">
+            <div class="avatar">
+              <svg viewBox="0 0 40 40" aria-hidden="true"><use href="#silhouette"/></svg>
+              <img src="media/team/basileia-terefe.jpg" alt="Photo of Basileia Terefe" loading="lazy" onerror="this.remove()">
+            </div>
+            <div>
+              <h4>Basileia Terefe</h4>
+              <p class="person-role">Co-Founder, Co-President, CTF Coordinator</p>
+            </div>
+          </li>
+          <li class="person">
+            <div class="avatar">
+              <svg viewBox="0 0 40 40" aria-hidden="true"><use href="#silhouette"/></svg>
+              <img src="media/team/joshua-chen.jpg" alt="Photo of Joshua Chen" loading="lazy" onerror="this.remove()">
+            </div>
+            <div>
+              <h4>Joshua Chen</h4>
+              <p class="person-role">Co-Founder, Co-President, Hackathon Coordinator</p>
+            </div>
+          </li>
+          <li class="person">
+            <div class="avatar">
+              <svg viewBox="0 0 40 40" aria-hidden="true"><use href="#silhouette"/></svg>
+              <img src="media/team/anish-jogi.jpg" alt="Photo of Anish Jogi" loading="lazy" onerror="this.remove()">
+            </div>
+            <div>
+              <h4>Anish Jogi</h4>
+              <p class="person-role">Co-Vice President, CTF Division</p>
+            </div>
+          </li>
+          <li class="person">
+            <div class="avatar">
+              <svg viewBox="0 0 40 40" aria-hidden="true"><use href="#silhouette"/></svg>
+              <img src="media/team/hamza-siddiqui.jpg" alt="Photo of Hamza Siddiqui" loading="lazy" onerror="this.remove()">
+            </div>
+            <div>
+              <h4>Hamza Siddiqui</h4>
+              <p class="person-role">Co-Vice President, Hackathon Division</p>
+            </div>
+          </li>
+          <li class="person">
+            <div class="avatar">
+              <svg viewBox="0 0 40 40" aria-hidden="true"><use href="#silhouette"/></svg>
+              <img src="media/team/idris-azam.jpg" alt="Photo of Idris Azam" loading="lazy" onerror="this.remove()">
+            </div>
+            <div>
+              <h4>Idris Azam</h4>
+              <p class="person-role">Secretary, Head Coordinator, Reservoir High School</p>
+            </div>
+          </li>
+        </ul>
+      </div>
+      <div class="team-group">
+        <h3>Social media, outreach and fundraising</h3>
+        <ul class="people">
+          <li class="person">
+            <div class="avatar">
+              <svg viewBox="0 0 40 40" aria-hidden="true"><use href="#silhouette"/></svg>
+              <img src="media/team/chinsu-wang.jpg" alt="Photo of Chinsu Wang" loading="lazy" onerror="this.remove()">
+            </div>
+            <div>
+              <h4>Chinsu Wang</h4>
+              <p class="person-role">Director of Advertisement</p>
+            </div>
+          </li>
+          <li class="person">
+            <div class="avatar">
+              <svg viewBox="0 0 40 40" aria-hidden="true"><use href="#silhouette"/></svg>
+              <img src="media/team/amani-andemariam.jpg" alt="Photo of Amani Andemariam" loading="lazy" onerror="this.remove()">
+            </div>
+            <div>
+              <h4>Amani Andemariam</h4>
+              <p class="person-role">Director of Outreach</p>
+            </div>
+          </li>
+          <li class="person">
+            <div class="avatar">
+              <svg viewBox="0 0 40 40" aria-hidden="true"><use href="#silhouette"/></svg>
+              <img src="media/team/deepanshu-vankayalapati.jpg" alt="Photo of Deepanshu Vankayalapati" loading="lazy" onerror="this.remove()">
+            </div>
+            <div>
+              <h4>Deepanshu Vankayalapati</h4>
+              <p class="person-role">Director of Fundraising</p>
+            </div>
+          </li>
+        </ul>
+      </div>
+      <div class="team-group">
+        <h3>Finance</h3>
+        <ul class="people">
+          <li class="person">
+            <div class="avatar">
+              <svg viewBox="0 0 40 40" aria-hidden="true"><use href="#silhouette"/></svg>
+              <img src="media/team/matthew-choi.jpg" alt="Photo of Matthew Choi" loading="lazy" onerror="this.remove()">
+            </div>
+            <div>
+              <h4>Matthew Choi</h4>
+              <p class="person-role">Co-Director of Finance</p>
+            </div>
+          </li>
+          <li class="person">
+            <div class="avatar">
+              <svg viewBox="0 0 40 40" aria-hidden="true"><use href="#silhouette"/></svg>
+              <img src="media/team/jai-patel.jpg" alt="Photo of Jai Patel" loading="lazy" onerror="this.remove()">
+            </div>
+            <div>
+              <h4>Jai Patel</h4>
+              <p class="person-role">Co-Director of Finance</p>
+            </div>
+          </li>
+        </ul>
+      </div>
+      <div class="team-group">
+        <h3>School coordinators</h3>
+        <ul class="people">
+          <li class="person">
+            <div class="avatar">
+              <svg viewBox="0 0 40 40" aria-hidden="true"><use href="#silhouette"/></svg>
+              <img src="media/team/richa-sachdeva.jpg" alt="Photo of Richa Sachdeva" loading="lazy" onerror="this.remove()">
+            </div>
+            <div>
+              <h4>Richa Sachdeva</h4>
+              <p class="person-role">Head Coordinator, Atholton High School</p>
+            </div>
+          </li>
+          <li class="person">
+            <div class="avatar">
+              <svg viewBox="0 0 40 40" aria-hidden="true"><use href="#silhouette"/></svg>
+              <img src="media/team/rudra-jhawar.jpg" alt="Photo of Rudra Jhawar" loading="lazy" onerror="this.remove()">
+            </div>
+            <div>
+              <h4>Rudra Jhawar</h4>
+              <p class="person-role">Head Coordinator, Marriotts Ridge High School</p>
+            </div>
+          </li>
+          <li class="person">
+            <div class="avatar">
+              <svg viewBox="0 0 40 40" aria-hidden="true"><use href="#silhouette"/></svg>
+              <img src="media/team/rajit-rath.jpg" alt="Photo of Rajit Rath" loading="lazy" onerror="this.remove()">
+            </div>
+            <div>
+              <h4>Rajit Rath</h4>
+              <p class="person-role">Head Coordinator, Mount Hebron High School</p>
+            </div>
+          </li>
+          <li class="person">
+            <div class="avatar">
+              <svg viewBox="0 0 40 40" aria-hidden="true"><use href="#silhouette"/></svg>
+              <img src="media/team/shaunak-chittimalla.jpg" alt="Photo of Shaunak Chittimalla" loading="lazy" onerror="this.remove()">
+            </div>
+            <div>
+              <h4>Shaunak Chittimalla</h4>
+              <p class="person-role">Head Coordinator, Howard High School</p>
+            </div>
+          </li>
+          <li class="person">
+            <div class="avatar">
+              <svg viewBox="0 0 40 40" aria-hidden="true"><use href="#silhouette"/></svg>
+              <img src="media/team/nicholas-chen.jpg" alt="Photo of Nicholas Chen" loading="lazy" onerror="this.remove()">
+            </div>
+            <div>
+              <h4>Nicholas Chen</h4>
+              <p class="person-role">Head Coordinator, River Hill High School</p>
+            </div>
+          </li>
+        </ul>
+      </div>
+      <!-- Shows up automatically when media/team.jpg exists. -->
+      <figure class="team-photo" hidden>
+        <img src="media/team.jpg" alt="The HoCo CS League team" onload="this.parentElement.hidden=false" onerror="this.parentElement.remove()">
+      </figure>
+    </div>
+  </section>
+
+  <section class="section" id="get-involved">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>Get involved</h2>
+      </div>
+      <ul class="ways">
+        <li class="signup-only">
+          <h3>Compete</h3>
+          <p>Howard County high schoolers can sign up for the December 12 competitive programming contest.</p>
+          <a class="way-action" href="https://docs.google.com/forms/d/e/1FAIpQLSdfMQ8tfNstoGnG9TlWnlCHZ7s474STAywObo2bUe9uDsTE8w/viewform" target="_blank" rel="noopener">Sign up</a>
+        </li>
+        <li>
+          <h3>Help run one</h3>
+          <p>Write problems, test them before the contest, or help out on competition day.</p>
+          <a class="way-action" href="mailto:hococsleague@gmail.com?subject=Helping%20run%20a%20competition">Email us</a>
+        </li>
+        <li>
+          <h3>Sponsor</h3>
+          <p>Every competition needs a venue and food. Sponsors keep the next one happening.</p>
+          <a class="way-action" href="mailto:hococsleague@gmail.com?subject=Sponsoring%20HoCo%20CS%20League">Email us</a>
+        </li>
+        <li>
+          <h3>Bring your school</h3>
+          <p>Want your school at the next one? Send this page to your CS teacher or club, or reach out yourself.</p>
+          <a class="way-action" href="mailto:hococsleague@gmail.com?subject=Bringing%20my%20school%20to%20HoCo%20CS%20League">Email us</a>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-foot" id="contact">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="Howard County Computer Science League, back to top">
+      <svg class="brand-mark" aria-hidden="true"><use href="#hmark"/></svg>
+      <span class="brand-text" aria-hidden="true"><span class="brand-name">Howard County</span><span class="brand-sub">Computer Science League</span></span>
+    </a>
+    <h2>Contact</h2>
+    <dl class="facts">
+      <dt>Email</dt>
+      <dd><a href="mailto:hococsleague@gmail.com">hococsleague@gmail.com</a></dd>
+      <dt>Instagram</dt>
+      <dd><a href="https://www.instagram.com/hococsleague/" target="_blank" rel="noopener">@hococsleague</a></dd>
+    </dl>
+    <p class="small">HoCo CS League is run by students in Howard County, Maryland. &copy; 2026</p>
+  </div>
+</footer>
+
+<script>
+  // Countdown to competition No. 2. After the date passes, sign-up links hide themselves.
+  (function () {
+    var target = new Date(2026, 11, 12);
+    var today = new Date();
+    today.setHours(0, 0, 0, 0);
+    var days = Math.round((target - today) / 86400000);
+    var text;
+    if (days < 0) {
+      document.documentElement.classList.add('event-passed');
+      text = 'Finished. Results coming soon.';
+    } else if (days === 0) {
+      text = 'Today. Sign-ups are open.';
+    } else if (days === 1) {
+      text = 'Tomorrow. Sign-ups are open.';
+    } else {
+      text = 'Sign-ups are open. ' + days + ' days to go.';
+    }
+    document.querySelectorAll('[data-countdown]').forEach(function (el) { el.textContent = text; });
+  })();
+</script>
+</body>
+</html>
